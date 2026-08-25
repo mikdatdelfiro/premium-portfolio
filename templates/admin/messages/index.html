@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+
+{% block title %}
+Messages Inbox
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/admin.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="admin-dashboard">
+
+
+    <header class="admin-header">
+
+        <div>
+
+            <span class="section-label">
+                Portfolio CMS
+            </span>
+
+            <h1>
+                Inbox
+            </h1>
+
+        </div>
+
+
+        <a
+            href="{{ url_for(
+                'admin.dashboard'
+            ) }}"
+            class="button button--small"
+        >
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+
+    <!-- =====================================
+         FILTERS
+    ====================================== -->
+
+    <section class="message-toolbar">
+
+        <div class="message-filters">
+
+            <a
+                href="{{ url_for(
+                    'messages.index'
+                ) }}"
+                class="{% if selected_filter == 'all' %}is-active{% endif %}"
+            >
+                All
+                <span>{{ counts.all }}</span>
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'messages.index',
+                    filter='unread'
+                ) }}"
+                class="{% if selected_filter == 'unread' %}is-active{% endif %}"
+            >
+                Unread
+                <span>{{ counts.unread }}</span>
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'messages.index',
+                    filter='read'
+                ) }}"
+                class="{% if selected_filter == 'read' %}is-active{% endif %}"
+            >
+                Read
+                <span>{{ counts.read }}</span>
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'messages.index',
+                    filter='archived'
+                ) }}"
+                class="{% if selected_filter == 'archived' %}is-active{% endif %}"
+            >
+                Archived
+                <span>{{ counts.archived }}</span>
+            </a>
+
+        </div>
+
+
+        <form
+            method="GET"
+            class="message-search"
+        >
+
+            {% if selected_filter != "all" %}
+
+            <input
+                type="hidden"
+                name="filter"
+                value="{{ selected_filter }}"
+            >
+
+            {% endif %}
+
+            <input
+                type="search"
+                name="q"
+                value="{{ search_query }}"
+                placeholder="Search messages..."
+            >
+
+        </form>
+
+    </section>
+
+
+
+    <!-- =====================================
+         MESSAGE LIST
+    ====================================== -->
+
+    <section class="message-list">
+
+        {% for message in messages %}
+
+        <a
+            href="{{ url_for(
+                'messages.detail',
+                message_id=message.id
+            ) }}"
+            class="
+                message-row
+                {% if not message.is_read %}
+                message-row--unread
+                {% endif %}
+            "
+        >
+
+            <div class="message-status-dot"></div>
+
+
+            <div class="message-sender">
+
+                <strong>
+                    {{ message.name }}
+                </strong>
+
+                <span>
+                    {{ message.email }}
+                </span>
+
+            </div>
+
+
+            <div class="message-summary">
+
+                <strong>
+                    {{ message.subject }}
+                </strong>
+
+                <p>
+                    {{ message.message|truncate(110) }}
+                </p>
+
+            </div>
+
+
+            <time>
+
+                {{ message.created_at.strftime(
+                    "%d %b %Y · %H:%M"
+                ) }}
+
+            </time>
+
+        </a>
+
+
+        {% else %}
+
+        <div class="admin-empty">
+
+            <h2>
+                No messages.
+            </h2>
+
+            <p>
+                Contact messages will appear here.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+
+</main>
+
+{% endblock %}

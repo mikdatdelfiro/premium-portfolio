@@ -1,0 +1,703 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+{{ project.seo_title or project.title ~ " — " ~ profile.name }}
+{% endblock %}
+
+
+{% block meta_description %}
+{{ project.seo_description or project.description }}
+{% endblock %}
+
+
+{% block meta_keywords %}
+{{ project.seo_keywords or project.technologies_text }}
+{% endblock %}
+
+
+{% block og_type %}
+article
+{% endblock %}
+
+
+{% block og_title %}
+{{ project.seo_title or project.title }}
+{% endblock %}
+
+
+{% block og_description %}
+{{ project.seo_description or project.description }}
+{% endblock %}
+
+
+{% block twitter_title %}
+{{ project.seo_title or project.title }}
+{% endblock %}
+
+
+{% block twitter_description %}
+{{ project.seo_description or project.description }}
+{% endblock %}
+
+
+{% block og_image %}
+
+    {% if project.cover_image %}
+
+    <meta
+        property="og:image"
+        content="{{ url_for(
+            'static',
+            filename='uploads/' ~ project.cover_image,
+            _external=True
+        ) }}"
+    >
+
+    <meta
+        name="twitter:image"
+        content="{{ url_for(
+            'static',
+            filename='uploads/' ~ project.cover_image,
+            _external=True
+        ) }}"
+    >
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block structured_data %}
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": {{ project.title|tojson }},
+    "description": {{ project.description|tojson }},
+    "dateCreated": {{ project.year|tojson }},
+    "creator": {
+        "@type": "Person",
+        "name": {{ profile.name|tojson }}
+    }
+    {% if project.cover_image %},
+    "image": {{ url_for(
+        'static',
+        filename='uploads/' ~ project.cover_image,
+        _external=True
+    )|tojson }}
+    {% endif %}
+}
+</script>
+
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/project.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/responsive.css') }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================================================
+     PARTICLES
+========================================================= -->
+
+<canvas
+    id="particleCanvas"
+    class="particle-canvas"
+    aria-hidden="true"
+></canvas>
+
+
+<!-- =========================================================
+     ATMOSPHERE
+========================================================= -->
+
+<div
+    class="atmosphere atmosphere--one"
+    aria-hidden="true"
+></div>
+
+<div
+    class="atmosphere atmosphere--two"
+    aria-hidden="true"
+></div>
+
+<div
+    class="atmosphere atmosphere--three"
+    aria-hidden="true"
+></div>
+
+
+<!-- =========================================================
+     CUSTOM CURSOR
+========================================================= -->
+
+<div
+    class="custom-cursor"
+    id="customCursor"
+    aria-hidden="true"
+>
+    <span></span>
+</div>
+
+
+<!-- =========================================================
+     PROJECT NAVBAR
+========================================================= -->
+
+<header
+    class="navbar project-navbar is-ready"
+    id="navbar"
+>
+
+    <a
+        href="{{ url_for('main.home') }}"
+        class="brand"
+        aria-label="{{ profile.name }} — Home"
+    >
+
+        <span class="brand__mark">
+            {{ profile.initial }}
+        </span>
+
+        <span class="brand__name">
+            {{ profile.name }}
+        </span>
+
+    </a>
+
+
+    <nav
+        class="navbar__links"
+        aria-label="Project navigation"
+    >
+
+        <a href="{{ url_for('main.home') }}#about">
+            About
+        </a>
+
+        <a href="{{ url_for('main.home') }}#skills">
+            Skills
+        </a>
+
+        <a href="{{ url_for('main.home') }}#work">
+            Work
+        </a>
+
+        <a href="{{ url_for('main.home') }}#contact">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <a
+        href="{{ url_for('main.home') }}#work"
+        class="button button--small"
+    >
+
+        Back to work
+
+        <span aria-hidden="true">
+            ←
+        </span>
+
+    </a>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main
+    class="project-page"
+    id="main-content"
+    tabindex="-1"
+>
+
+
+    <!-- =====================================================
+         PROJECT HERO
+    ====================================================== -->
+
+    <section class="project-hero">
+
+        <div class="project-hero__content">
+
+            <div class="project-hero__eyebrow reveal">
+
+                <span>
+                    PROJECT /
+                    {{ "%02d"|format(project.id) }}
+                </span>
+
+                <span>
+                    {{ project.year }}
+                </span>
+
+            </div>
+
+
+            <h1 class="project-hero__title reveal">
+
+                {{ project.title }}
+
+                <em>.</em>
+
+            </h1>
+
+
+            <p class="project-hero__description reveal">
+                {{ project.description }}
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             PROJECT VISUAL
+        ================================================== -->
+
+        <div
+            class="
+                project-hero__visual
+                project-hero__visual--{{ project.theme }}
+                reveal
+            "
+        >
+
+            {% if project.cover_image %}
+
+            <img
+                class="project-hero__cover"
+                src="{{ url_for(
+                    'static',
+                    filename='uploads/' ~ project.cover_image
+                ) }}"
+                alt="{{ project.cover_alt or project.title }}"
+                decoding="async"
+                fetchpriority="high"
+            >
+
+            <div
+                class="project-hero__cover-overlay"
+                aria-hidden="true"
+            ></div>
+
+            {% endif %}
+
+
+            <div
+                class="project-hero__grid"
+                aria-hidden="true"
+            ></div>
+
+
+            <div
+                class="project-hero__orb"
+                aria-hidden="true"
+            ></div>
+
+
+            <div
+                class="project-hero__ring project-hero__ring--one"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="project-hero__ring project-hero__ring--two"
+                aria-hidden="true"
+            ></div>
+
+
+            <span class="project-hero__word">
+                {{ project.display_title }}
+            </span>
+
+
+            <span class="project-hero__code">
+                CASE / {{ "%02d"|format(project.id) }}
+            </span>
+
+        </div>
+
+
+        <!-- =================================================
+             PROJECT META
+        ================================================== -->
+
+        <div class="project-meta-bar reveal">
+
+            <div>
+
+                <span>
+                    Client
+                </span>
+
+                <strong>
+                    {{ project.client }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Role
+                </span>
+
+                <strong>
+                    {{ project.role }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Duration
+                </span>
+
+                <strong>
+                    {{ project.duration }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Year
+                </span>
+
+                <strong>
+                    {{ project.year }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         OVERVIEW
+    ====================================================== -->
+
+    <section class="project-section">
+
+        <div class="project-section__label">
+            01 / Overview
+        </div>
+
+
+        <div class="project-copy-grid">
+
+            <h2 class="project-section__title reveal">
+
+                Building an experience
+                with <em>purpose.</em>
+
+            </h2>
+
+
+            <p class="project-section__copy reveal">
+                {{ project.overview }}
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROJECT GALLERY
+    ====================================================== -->
+
+    {% if project.gallery %}
+
+    <section class="project-gallery">
+
+        <div class="project-gallery__header">
+
+            <span class="project-section__label">
+                Gallery / Selected Frames
+            </span>
+
+        </div>
+
+
+        <div class="project-gallery__grid">
+
+            {% for image in project.gallery %}
+
+            <figure class="project-gallery__item reveal">
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='uploads/' ~ image.filename
+                    ) }}"
+                    alt="{{ image.alt_text or project.title }}"
+                    loading="lazy"
+                    decoding="async"
+                >
+
+            </figure>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         LARGE VISUAL
+    ====================================================== -->
+
+    <section class="project-showcase reveal">
+
+        <div
+            class="
+                showcase-frame
+                showcase-frame--{{ project.theme }}
+            "
+        >
+
+            <div
+                class="showcase-grid"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="showcase-light"
+                aria-hidden="true"
+            ></div>
+
+            <div
+                class="showcase-symbol"
+                aria-hidden="true"
+            >
+                ✦
+            </div>
+
+            <span class="showcase-word">
+                {{ project.display_title }}
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROCESS
+    ====================================================== -->
+
+    <section class="project-section">
+
+        <div class="project-section__label">
+            02 / Process
+        </div>
+
+
+        <div class="process-grid">
+
+            <article class="process-card glass reveal">
+
+                <span class="process-card__index">
+                    01
+                </span>
+
+                <h3>
+                    The Challenge
+                </h3>
+
+                <p>
+                    {{ project.challenge }}
+                </p>
+
+            </article>
+
+
+            <article class="process-card glass reveal">
+
+                <span class="process-card__index">
+                    02
+                </span>
+
+                <h3>
+                    The Solution
+                </h3>
+
+                <p>
+                    {{ project.solution }}
+                </p>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         TECHNOLOGY
+    ====================================================== -->
+
+    <section class="project-section technology-section">
+
+        <div class="project-section__label">
+            03 / Technology
+        </div>
+
+
+        <div class="technology-heading">
+
+            <h2 class="project-section__title reveal">
+
+                Built with a
+                <em>modern stack.</em>
+
+            </h2>
+
+        </div>
+
+
+        <div class="project-technologies reveal">
+
+            {% for technology in project.technologies %}
+
+            <span>
+                {{ technology }}
+            </span>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         FINAL VISUAL
+    ====================================================== -->
+
+    <section class="project-final reveal">
+
+        <div
+            class="
+                project-final__visual
+                project-final__visual--{{ project.theme }}
+            "
+        >
+
+            <span class="project-final__label">
+
+                DIGITAL EXPERIENCE /
+                {{ project.year }}
+
+            </span>
+
+
+            <strong>
+                {{ project.display_title }}
+            </strong>
+
+
+            <div
+                class="project-final__orb"
+                aria-hidden="true"
+            ></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         NEXT PROJECT
+    ====================================================== -->
+
+    {% if next_project %}
+
+    <section class="next-project">
+
+        <span class="next-project__eyebrow">
+            Next project
+        </span>
+
+
+        <a
+            href="{{ url_for(
+                'projects.detail',
+                slug=next_project.slug
+            ) }}"
+            class="next-project__link magnetic"
+        >
+
+            <span>
+                {{ next_project.title }}
+            </span>
+
+            <strong aria-hidden="true">
+                ↗
+            </strong>
+
+        </a>
+
+    </section>
+
+    {% endif %}
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="project-footer">
+
+        <span>
+            © 2026 {{ profile.name }}
+        </span>
+
+
+        <a href="{{ url_for('main.home') }}">
+            Return home
+        </a>
+
+
+        <span>
+            {{ profile.location }}
+        </span>
+
+    </footer>
+
+
+</main>
+
+{% endblock %}

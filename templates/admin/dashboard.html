@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+
+{% block title %}
+Admin Dashboard
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/admin.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="admin-dashboard">
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="admin-header">
+
+        <div>
+
+            <span class="section-label">
+                Portfolio CMS
+            </span>
+
+            <h1>
+                Dashboard
+            </h1>
+
+        </div>
+
+
+        <div>
+
+            <a
+                href="{{ url_for(
+                    'content.index'
+                ) }}"
+                class="button button--small"
+            >
+                Content Manager
+            </a>
+
+            <a
+                href="{{ url_for(
+                    'admin.site_settings'
+                ) }}"
+                class="button button--small"
+            >
+                Site Settings
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'main.home'
+                ) }}"
+                class="button button--small"
+                target="_blank"
+            >
+                View Website ↗
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'admin.logout'
+                ) }}"
+                class="button button--small"
+            >
+                Logout
+            </a>
+
+            <a
+                href="{{ url_for(
+                    'messages.index'
+                ) }}"
+                class="button button--small"
+            >
+
+                Inbox
+
+                {% if stats.unread_messages %}
+
+                <span class="admin-inbox-badge">
+
+                    {{ stats.unread_messages }}
+
+                </span>
+
+                {% endif %}
+
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         STATISTICS
+    ========================================== -->
+
+    <section class="admin-stats">
+
+        <article>
+
+            <span>
+                Projects
+            </span>
+
+            <strong>
+                {{ stats.projects }}
+            </strong>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                Published
+            </span>
+
+            <strong>
+                {{ stats.published }}
+            </strong>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                Drafts
+            </span>
+
+            <strong>
+                {{ stats.drafts }}
+            </strong>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                Featured
+            </span>
+
+            <strong>
+                {{ stats.featured }}
+            </strong>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                Media
+            </span>
+
+            <strong>
+                {{ stats.images }}
+            </strong>
+
+        </article>
+
+    </section>
+
+<article>
+
+    <span>
+        Messages
+    </span>
+
+    <strong>
+        {{ stats.messages }}
+    </strong>
+
+</article>
+
+
+<article>
+
+    <span>
+        Unread
+    </span>
+
+    <strong>
+        {{ stats.unread_messages }}
+    </strong>
+
+</article>
+
+    <!-- =========================================
+         PROJECT TOOLBAR
+    ========================================== -->
+
+    <section class="admin-toolbar">
+
+        <div>
+
+            <span>
+                PROJECTS
+            </span>
+
+            <strong>
+                {{ projects|length }}
+            </strong>
+
+        </div>
+
+
+        <a
+            href="{{ url_for(
+                'admin.create_project'
+            ) }}"
+            class="button button--primary"
+        >
+            Add Project
+
+            <span>
+                +
+            </span>
+        </a>
+
+    </section>
+
+
+
+    <!-- =========================================
+         PROJECT LIST
+    ========================================== -->
+
+    <section class="admin-projects">
+
+        {% for project in projects %}
+
+        <article class="admin-project">
+
+            <div class="admin-project__index">
+
+                {{ "%02d"|format(loop.index) }}
+
+            </div>
+
+
+            <div class="admin-project__content">
+
+                <span>
+                    {{ project.category }}
+                </span>
+
+                <h2>
+                    {{ project.title }}
+                </h2>
+
+                <p>
+                    /project/{{ project.slug }}
+                </p>
+
+            </div>
+
+
+            <div class="admin-project__status">
+
+                {% if project.published %}
+
+                <span class="status-published">
+                    Published
+                </span>
+
+                {% else %}
+
+                <span class="status-draft">
+                    Draft
+                </span>
+
+                {% endif %}
+
+            </div>
+
+
+            <div class="admin-project__actions">
+
+                {% if project.published %}
+
+                <a
+                    href="{{ url_for(
+                        'projects.detail',
+                        slug=project.slug
+                    ) }}"
+                    target="_blank"
+                >
+                    View
+                </a>
+
+                {% endif %}
+
+
+                <a
+                    href="{{ url_for(
+                        'admin.edit_project',
+                        project_id=project.id
+                    ) }}"
+                >
+                    Edit
+                </a>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for(
+                        'admin.delete_project',
+                        project_id=project.id
+                    ) }}"
+                    onsubmit="
+                        return confirm(
+                            'Hapus project ini?'
+                        );
+                    "
+                >
+
+                    {{ delete_form.hidden_tag() }}
+
+                    <button type="submit">
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+
+        {% else %}
+
+        <div class="admin-empty">
+
+            <h2>
+                Belum ada project.
+            </h2>
+
+            <p>
+                Tambahkan project pertama Anda.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </section>
+
+
+</main>
+
+{% endblock %}

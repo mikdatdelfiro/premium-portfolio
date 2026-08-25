@@ -1,0 +1,558 @@
+{% extends "base.html" %}
+
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+
+{% block title %}
+Content Manager
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/admin.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="admin-dashboard">
+
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="admin-header">
+
+        <div>
+
+            <span class="section-label">
+                Portfolio CMS
+            </span>
+
+            <h1>
+                Content Manager
+            </h1>
+
+        </div>
+
+
+        <div>
+
+            <a
+                href="{{ url_for(
+                    'admin.dashboard'
+                ) }}"
+                class="button button--small"
+            >
+                ← Dashboard
+            </a>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =========================================
+         CONTENT STATS
+    ========================================== -->
+
+    <section class="admin-stats admin-stats--content">
+
+        <article>
+
+            <span>
+                Skills
+            </span>
+
+            <strong>
+                {{ stats.skills }}
+            </strong>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                Technologies
+            </span>
+
+            <strong>
+                {{ stats.technologies }}
+            </strong>
+
+        </article>
+
+
+        <article>
+
+            <span>
+                Experience
+            </span>
+
+            <strong>
+                {{ stats.experiences }}
+            </strong>
+
+        </article>
+
+    </section>
+
+
+
+    <!-- =========================================
+         SKILLS
+    ========================================== -->
+
+    <section class="content-manager-section">
+
+        <header class="content-manager-header">
+
+            <div>
+
+                <span>
+                    01 / Capabilities
+                </span>
+
+                <h2>
+                    Skills
+                </h2>
+
+            </div>
+
+
+            <a
+                href="{{ url_for(
+                    'content.create_skill'
+                ) }}"
+                class="button button--primary"
+            >
+                Add Skill
+                <span>+</span>
+            </a>
+
+        </header>
+
+
+        <div class="content-manager-list">
+
+            {% for skill in skills %}
+
+            <article class="content-manager-item">
+
+                <div class="content-manager-index">
+
+                    {{ "%02d"|format(loop.index) }}
+
+                </div>
+
+
+                <div class="content-manager-main">
+
+                    <span>
+                        {{ skill.category }}
+                    </span>
+
+                    <h3>
+                        {{ skill.name }}
+                    </h3>
+
+                </div>
+
+
+                <div class="content-skill-level">
+
+                    <strong>
+                        {{ skill.level }}%
+                    </strong>
+
+                    <div>
+
+                        <span
+                            style="
+                                width:
+                                {{ skill.level }}%;
+                            "
+                        ></span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="content-manager-order">
+
+                    Order
+                    {{ skill.sort_order }}
+
+                </div>
+
+
+                <div class="content-manager-status">
+
+                    {% if skill.published %}
+
+                    <span class="status-published">
+                        Published
+                    </span>
+
+                    {% else %}
+
+                    <span class="status-draft">
+                        Hidden
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="content-manager-actions">
+
+                    <a
+                        href="{{ url_for(
+                            'content.edit_skill',
+                            skill_id=skill.id
+                        ) }}"
+                    >
+                        Edit
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'content.delete_skill',
+                            skill_id=skill.id
+                        ) }}"
+                        onsubmit="
+                            return confirm(
+                                'Hapus skill ini?'
+                            );
+                        "
+                    >
+
+                        {{ delete_form.hidden_tag() }}
+
+                        <button type="submit">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="admin-empty">
+
+                <h2>
+                    Belum ada skill.
+                </h2>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         TECHNOLOGIES
+    ========================================== -->
+
+    <section class="content-manager-section">
+
+        <header class="content-manager-header">
+
+            <div>
+
+                <span>
+                    02 / Technology Matrix
+                </span>
+
+                <h2>
+                    Technologies
+                </h2>
+
+            </div>
+
+
+            <a
+                href="{{ url_for(
+                    'content.create_technology'
+                ) }}"
+                class="button button--primary"
+            >
+                Add Technology
+                <span>+</span>
+            </a>
+
+        </header>
+
+
+        <div class="technology-manager-grid">
+
+            {% for technology in technologies %}
+
+            <article class="technology-manager-item">
+
+                <div>
+
+                    <span>
+                        {{ "%02d"|format(loop.index) }}
+                    </span>
+
+                    <h3>
+                        {{ technology.name }}
+                    </h3>
+
+                </div>
+
+
+                <div class="technology-manager-meta">
+
+                    <span>
+                        Order
+                        {{ technology.sort_order }}
+                    </span>
+
+
+                    {% if technology.published %}
+
+                    <span class="status-published">
+                        Published
+                    </span>
+
+                    {% else %}
+
+                    <span class="status-draft">
+                        Hidden
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="content-manager-actions">
+
+                    <a
+                        href="{{ url_for(
+                            'content.edit_technology',
+                            technology_id=technology.id
+                        ) }}"
+                    >
+                        Edit
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'content.delete_technology',
+                            technology_id=technology.id
+                        ) }}"
+                        onsubmit="
+                            return confirm(
+                                'Hapus technology ini?'
+                            );
+                        "
+                    >
+
+                        {{ delete_form.hidden_tag() }}
+
+                        <button type="submit">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="admin-empty">
+
+                <h2>
+                    Belum ada technology.
+                </h2>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================================
+         EXPERIENCE
+    ========================================== -->
+
+    <section class="content-manager-section">
+
+        <header class="content-manager-header">
+
+            <div>
+
+                <span>
+                    03 / Career
+                </span>
+
+                <h2>
+                    Experience
+                </h2>
+
+            </div>
+
+
+            <a
+                href="{{ url_for(
+                    'content.create_experience'
+                ) }}"
+                class="button button--primary"
+            >
+                Add Experience
+                <span>+</span>
+            </a>
+
+        </header>
+
+
+        <div class="experience-manager-list">
+
+            {% for experience in experiences %}
+
+            <article class="experience-manager-item">
+
+                <div class="experience-manager-period">
+
+                    {{ experience.period }}
+
+                </div>
+
+
+                <div class="experience-manager-content">
+
+                    <span>
+                        {{ experience.company }}
+                    </span>
+
+                    <h3>
+                        {{ experience.role }}
+                    </h3>
+
+                    <p>
+                        {{ experience.description }}
+                    </p>
+
+                </div>
+
+
+                <div class="content-manager-order">
+
+                    Order
+                    {{ experience.sort_order }}
+
+                </div>
+
+
+                <div class="content-manager-status">
+
+                    {% if experience.published %}
+
+                    <span class="status-published">
+                        Published
+                    </span>
+
+                    {% else %}
+
+                    <span class="status-draft">
+                        Hidden
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="content-manager-actions">
+
+                    <a
+                        href="{{ url_for(
+                            'content.edit_experience',
+                            experience_id=experience.id
+                        ) }}"
+                    >
+                        Edit
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'content.delete_experience',
+                            experience_id=experience.id
+                        ) }}"
+                        onsubmit="
+                            return confirm(
+                                'Hapus experience ini?'
+                            );
+                        "
+                    >
+
+                        {{ delete_form.hidden_tag() }}
+
+                        <button type="submit">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </article>
+
+            {% else %}
+
+            <div class="admin-empty">
+
+                <h2>
+                    Belum ada experience.
+                </h2>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+429 — Too Many Requests
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/error.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="error-page">
+
+    <section class="error-content">
+
+        <span class="error-code">
+            ERROR / 429
+        </span>
+
+
+        <h1>
+
+            Too many
+            <em>requests.</em>
+
+        </h1>
+
+
+        <p>
+
+            Please wait for a moment
+            before trying again.
+
+        </p>
+
+
+        <a
+            href="{{ url_for(
+                'main.home'
+            ) }}"
+            class="button button--primary"
+        >
+            Return Home
+        </a>
+
+    </section>
+
+</main>
+
+{% endblock %}

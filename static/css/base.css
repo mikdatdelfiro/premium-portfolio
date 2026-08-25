@@ -1,0 +1,373 @@
+/* =========================================================
+   BASE.CSS
+   Global visual foundation
+   ========================================================= */
+
+
+/* =========================================================
+   ROOT DOCUMENT
+   ========================================================= */
+
+html {
+    min-height: 100%;
+
+    background: var(--black);
+}
+
+
+body {
+    position: relative;
+
+    min-height: 100vh;
+
+    color: var(--text);
+
+    background:
+        radial-gradient(
+            circle at 50% -20%,
+            rgba(93, 213, 255, 0.13),
+            transparent 38%
+        ),
+        radial-gradient(
+            circle at 90% 40%,
+            rgba(43, 188, 233, 0.05),
+            transparent 32%
+        ),
+        linear-gradient(
+            180deg,
+            var(--black) 0%,
+            var(--night) 45%,
+            #02080c 100%
+        );
+
+    font-family: var(--font-body);
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    overflow-x: hidden;
+
+    -webkit-font-smoothing: antialiased;
+
+    text-rendering: optimizeLegibility;
+}
+
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+
+main {
+    position: relative;
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+.section {
+    position: relative;
+
+    width: min(
+        100%,
+        var(--container)
+    );
+
+    margin-inline: auto;
+
+    padding:
+        clamp(110px, 11vw, 180px)
+        var(--padding);
+}
+
+
+/* =========================================================
+   TEXT SELECTION
+   ========================================================= */
+
+::selection {
+    color: var(--black);
+
+    background: var(--ice-300);
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+    width: 7px;
+}
+
+
+::-webkit-scrollbar-track {
+    background: var(--black);
+}
+
+
+::-webkit-scrollbar-thumb {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(145, 228, 255, 0.65),
+            rgba(43, 188, 233, 0.28)
+        );
+
+    border-radius: 999px;
+}
+
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--ice-300);
+}
+
+
+/* =========================================================
+   PARTICLE CANVAS
+   ========================================================= */
+
+.particle-canvas {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 0;
+
+    width: 100vw;
+    height: 100vh;
+
+    pointer-events: none;
+
+    opacity: 0.82;
+
+    mix-blend-mode: screen;
+}
+
+
+/* =========================================================
+   ATMOSPHERE
+   ========================================================= */
+
+.atmosphere {
+    position: fixed;
+
+    z-index: 1;
+
+    width: 520px;
+    height: 520px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    filter: blur(130px);
+
+    opacity: 0.12;
+}
+
+
+.atmosphere--one {
+    top: -220px;
+    left: 15%;
+
+    background: var(--ice-400);
+}
+
+
+.atmosphere--two {
+    top: 35%;
+    right: -260px;
+
+    background: #007cae;
+}
+
+
+.atmosphere--three {
+    bottom: -300px;
+    left: 30%;
+
+    background: #5dd5ff;
+}
+
+
+/* =========================================================
+   NOISE LAYER
+   ========================================================= */
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+    opacity: 0.025;
+
+    background-image:
+        url(
+            "data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.9'/%3E%3C/svg%3E"
+        );
+}
+
+
+/* =========================================================
+   SECTION LABEL
+   ========================================================= */
+
+.section-label {
+    color: var(--ice-400);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    letter-spacing: 2.5px;
+
+    line-height: 1;
+
+    text-transform: uppercase;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.section-title {
+    max-width: 950px;
+
+    margin-top: 28px;
+
+    color: var(--text);
+
+    font-family: var(--font-display);
+
+    font-size:
+        clamp(
+            50px,
+            6vw,
+            92px
+        );
+
+    font-weight: 400;
+
+    line-height: 0.98;
+
+    letter-spacing: -4px;
+}
+
+
+.section-title em {
+    color: var(--ice-300);
+
+    font-style: normal;
+
+    text-shadow:
+        0 0 38px
+        rgba(145, 228, 255, 0.18);
+}
+
+
+/* =========================================================
+   GENERIC PARAGRAPHS
+   ========================================================= */
+
+p {
+    color: var(--text-soft);
+}
+
+
+/* =========================================================
+   GLASS SURFACE
+   ========================================================= */
+
+.glass {
+    position: relative;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(125, 220, 255, 0.07),
+            rgba(9, 26, 36, 0.32)
+        );
+
+    border:
+        1px solid
+        var(--border);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+}
+
+
+.glass::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 55%;
+    height: 1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(200, 240, 255, 0.7),
+            transparent
+        );
+
+    opacity: 0.35;
+}
+
+
+/* =========================================================
+   PAGE LAYERING
+   ========================================================= */
+
+.navbar,
+.loader,
+.custom-cursor {
+    position: relative;
+
+    z-index: 30;
+}
+
+/* =========================================================
+   SCREEN VIGNETTE
+   ========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(1, 5, 8, 0.18) 68%,
+            rgba(1, 5, 8, 0.58) 100%
+        );
+}

@@ -1,0 +1,363 @@
+{% extends "base.html" %}
+
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+
+{% block title %}
+Site Settings
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/admin.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="admin-editor">
+
+    <header class="admin-editor__header">
+
+        <div>
+
+            <span class="section-label">
+                Portfolio CMS
+            </span>
+
+            <h1>
+                Site Settings
+            </h1>
+
+        </div>
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="button button--small"
+        >
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+    <form
+        method="POST"
+        enctype="multipart/form-data"
+        class="admin-editor__form"
+    >
+
+        {{ form.hidden_tag() }}
+
+
+        <!-- =====================================
+             IDENTITY
+        ====================================== -->
+
+        <section class="admin-form-section">
+
+            <h2>
+                Identity
+            </h2>
+
+            <div class="admin-form-grid">
+
+                <div class="admin-field">
+                    {{ form.name.label }}
+                    {{ form.name() }}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.initial.label }}
+                    {{ form.initial() }}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.first_name.label }}
+                    {{ form.first_name() }}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.last_name.label }}
+                    {{ form.last_name() }}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.role.label }}
+                    {{ form.role() }}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.location.label }}
+                    {{ form.location() }}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.email.label }}
+                    {{ form.email() }}
+                </div>
+
+                <div class="admin-field">
+                    {{ form.availability.label }}
+                    {{ form.availability() }}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             BIO
+        ====================================== -->
+
+        <section class="admin-form-section">
+
+            <h2>
+                Biography
+            </h2>
+
+            <div class="admin-field">
+
+                {{ form.short_bio.label }}
+
+                {{ form.short_bio(
+                    rows=4
+                ) }}
+
+            </div>
+
+            <div class="admin-field">
+
+                {{ form.bio.label }}
+
+                {{ form.bio(
+                    rows=8
+                ) }}
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROFILE MEDIA
+        ====================================== -->
+
+        <section class="admin-form-section">
+
+            <h2>
+                Profile Media
+            </h2>
+
+            {% if settings.profile_image %}
+
+            <div class="settings-profile-preview">
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='uploads/' ~ settings.profile_image
+                    ) }}"
+                    alt="Current profile image"
+                >
+
+            </div>
+
+            {% endif %}
+
+            <div class="admin-field">
+
+                {{ form.profile_image_upload.label }}
+
+                {{ form.profile_image_upload(
+                    accept=".jpg,.jpeg,.png,.webp"
+                ) }}
+
+            </div>
+
+            {% if settings.profile_image %}
+
+            <label class="admin-remove-media">
+
+                {{ form.remove_profile_image() }}
+
+                Remove current profile image
+
+            </label>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =====================================
+             CV
+        ====================================== -->
+
+        <section class="admin-form-section">
+
+            <h2>
+                CV / Resume
+            </h2>
+
+            {% if settings.cv_file %}
+
+            <div class="current-document">
+
+                <span>
+                    Current CV
+                </span>
+
+                <a
+                    href="{{ url_for(
+                        'static',
+                        filename='uploads/' ~ settings.cv_file
+                    ) }}"
+                    target="_blank"
+                >
+                    View PDF ↗
+                </a>
+
+            </div>
+
+            {% endif %}
+
+            <div class="admin-field">
+
+                {{ form.cv_upload.label }}
+
+                {{ form.cv_upload(
+                    accept=".pdf"
+                ) }}
+
+            </div>
+
+            {% if settings.cv_file %}
+
+            <label class="admin-remove-media">
+
+                {{ form.remove_cv() }}
+
+                Remove current CV
+
+            </label>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- =====================================
+             SOCIAL
+        ====================================== -->
+
+        <section class="admin-form-section">
+
+            <h2>
+                Social Media
+            </h2>
+
+            <div class="admin-form-grid">
+
+                <div class="admin-field">
+
+                    {{ form.instagram_url.label }}
+
+                    {{ form.instagram_url(
+                        placeholder="https://instagram.com/..."
+                    ) }}
+
+                </div>
+
+                <div class="admin-field">
+
+                    {{ form.linkedin_url.label }}
+
+                    {{ form.linkedin_url(
+                        placeholder="https://linkedin.com/in/..."
+                    ) }}
+
+                </div>
+
+                <div class="admin-field">
+
+                    {{ form.github_url.label }}
+
+                    {{ form.github_url(
+                        placeholder="https://github.com/..."
+                    ) }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             SEO
+        ====================================== -->
+
+        <section class="admin-form-section">
+
+            <h2>
+                SEO
+            </h2>
+
+            <div class="admin-field">
+
+                {{ form.site_title.label }}
+
+                {{ form.site_title() }}
+
+            </div>
+
+            <div class="admin-field">
+
+                {{ form.meta_description.label }}
+
+                {{ form.meta_description(
+                    rows=4
+                ) }}
+
+            </div>
+
+            <div class="admin-field">
+
+                {{ form.meta_keywords.label }}
+
+                {{ form.meta_keywords(
+                    placeholder=
+                    "developer, portfolio, flask"
+                ) }}
+
+            </div>
+
+        </section>
+
+
+        <div class="admin-submit">
+
+            {{ form.submit(
+                class="button button--primary"
+            ) }}
+
+        </div>
+
+    </form>
+
+</main>
+
+{% endblock %}

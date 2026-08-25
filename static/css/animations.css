@@ -1,0 +1,530 @@
+/* =========================================================
+   ANIMATIONS.CSS
+   Premium Ice Blue Motion System
+   ========================================================= */
+
+
+/* =========================================================
+   LOADER LINE
+   ========================================================= */
+
+@keyframes loaderLine {
+
+    0% {
+        transform: translateX(-140%);
+    }
+
+    50% {
+        transform: translateX(80%);
+    }
+
+    100% {
+        transform: translateX(280%);
+    }
+
+}
+
+
+/* =========================================================
+   AMBIENT BACKGROUND
+   ========================================================= */
+
+@keyframes ambientFloat {
+
+    0%,
+    100% {
+        transform:
+            translate3d(
+                0,
+                0,
+                0
+            )
+            scale(1);
+    }
+
+    33% {
+        transform:
+            translate3d(
+                45px,
+                25px,
+                0
+            )
+            scale(1.08);
+    }
+
+    66% {
+        transform:
+            translate3d(
+                -30px,
+                50px,
+                0
+            )
+            scale(.95);
+    }
+
+}
+
+
+.atmosphere--one {
+    animation:
+        ambientFloat
+        16s
+        ease-in-out
+        infinite;
+}
+
+
+.atmosphere--two {
+    animation:
+        ambientFloat
+        22s
+        ease-in-out
+        infinite reverse;
+}
+
+
+.atmosphere--three {
+    animation:
+        ambientFloat
+        19s
+        ease-in-out
+        infinite;
+}
+
+
+/* =========================================================
+   REVEAL SYSTEM
+   ========================================================= */
+
+.reveal {
+    opacity: 0;
+
+    filter: blur(10px);
+
+    transform:
+        translate3d(
+            0,
+            34px,
+            0
+        )
+        scale(.985);
+
+    transition:
+        opacity
+        .95s
+        var(--ease-expo),
+
+        transform
+        1.05s
+        var(--ease-expo),
+
+        filter
+        1.05s
+        var(--ease-expo);
+
+    will-change:
+        opacity,
+        transform,
+        filter;
+}
+
+
+.reveal.is-visible {
+    opacity: 1;
+
+    filter: blur(0);
+
+    transform:
+        translate3d(
+            0,
+            0,
+            0
+        )
+        scale(1);
+}
+
+
+/* =========================================================
+   NAVBAR ENTRANCE
+   ========================================================= */
+
+.navbar {
+    opacity: 0;
+
+    transform:
+        translate3d(
+            0,
+            -18px,
+            0
+        );
+
+    transition:
+        opacity
+        .8s
+        var(--ease-expo),
+
+        transform
+        .8s
+        var(--ease-expo),
+
+        background
+        .4s
+        var(--ease),
+
+        border-color
+        .4s
+        var(--ease),
+
+        height
+        .4s
+        var(--ease);
+}
+
+
+.navbar.is-ready {
+    opacity: 1;
+
+    transform:
+        translate3d(
+            0,
+            0,
+            0
+        );
+}
+
+
+/* =========================================================
+   HERO VISUAL PARALLAX
+   ========================================================= */
+
+.hero__visual {
+    will-change: transform;
+
+    transform:
+        translate3d(
+            0,
+            0,
+            0
+        );
+}
+
+
+/* =========================================================
+   MAGNETIC ELEMENTS
+   ========================================================= */
+
+.magnetic {
+    will-change: transform;
+}
+
+
+/* =========================================================
+   CUSTOM CURSOR
+   ========================================================= */
+
+.custom-cursor {
+    opacity: 0;
+
+    will-change:
+        transform,
+        width,
+        height;
+
+    transition:
+        width
+        .28s
+        var(--ease-expo),
+
+        height
+        .28s
+        var(--ease-expo),
+
+        opacity
+        .25s
+        ease,
+
+        background
+        .28s
+        ease,
+
+        border-color
+        .28s
+        ease;
+}
+
+
+.custom-cursor.is-active {
+    opacity: 1;
+}
+
+
+.custom-cursor.is-hovering {
+    width: 62px;
+    height: 62px;
+
+    background:
+        rgba(
+            93,
+            213,
+            255,
+            .065
+        );
+
+    border-color:
+        rgba(
+            194,
+            241,
+            255,
+            .72
+        );
+
+    box-shadow:
+        0 0 55px
+        rgba(
+            93,
+            213,
+            255,
+            .18
+        );
+}
+
+
+.custom-cursor.is-hovering span {
+    transform:
+        translate(
+            -50%,
+            -50%
+        )
+        scale(.6);
+}
+
+
+.custom-cursor.is-pressed {
+    width: 28px;
+    height: 28px;
+
+    background:
+        rgba(
+            145,
+            228,
+            255,
+            .14
+        );
+}
+
+
+/* =========================================================
+   BUTTON MICRO INTERACTION
+   ========================================================= */
+
+.button span:last-child,
+.nav-cta span:last-child {
+    transition:
+        transform
+        .35s
+        var(--ease-expo);
+}
+
+
+.button:hover span:last-child,
+.nav-cta:hover span:last-child {
+    transform:
+        translate(
+            4px,
+            -4px
+        );
+}
+
+
+/* =========================================================
+   SERVICE CARD DEPTH
+   ========================================================= */
+
+.service-card {
+    transform-style:
+        preserve-3d;
+
+    backface-visibility:
+        hidden;
+
+    will-change:
+        transform;
+}
+
+
+.service-card__icon,
+.service-card h3,
+.service-card p {
+    transform:
+        translateZ(18px);
+}
+
+
+/* =========================================================
+   PROJECT DEPTH
+   ========================================================= */
+
+.project__image {
+    transform-style:
+        preserve-3d;
+
+    backface-visibility:
+        hidden;
+
+    will-change:
+        transform;
+}
+
+
+/* =========================================================
+   PROJECT INFO ANIMATION
+   ========================================================= */
+
+.project__info > span {
+    transition:
+        transform
+        .35s
+        var(--ease-expo),
+
+        color
+        .35s
+        ease;
+}
+
+
+.project:hover
+.project__info > span {
+    color:
+        var(--ice-200);
+
+    transform:
+        translate(
+            4px,
+            -4px
+        );
+}
+
+
+/* =========================================================
+   PROJECT TITLE
+   ========================================================= */
+
+.project__info h3 {
+    transition:
+        color
+        .3s
+        ease;
+}
+
+
+.project:hover
+.project__info h3 {
+    color:
+        var(--ice-100);
+}
+
+
+/* =========================================================
+   LINK MICRO MOTION
+   ========================================================= */
+
+.footer a,
+.navbar__links a {
+    will-change: transform;
+}
+
+
+/* =========================================================
+   PAGE READY
+   ========================================================= */
+
+body.is-ready {
+    overflow-x: hidden;
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .reveal {
+        opacity: 1;
+
+        filter: none;
+
+        transform: none;
+    }
+
+
+    .navbar {
+        opacity: 1;
+
+        transform: none;
+    }
+
+
+    .atmosphere,
+    .orbit,
+    .ice-crystal,
+    .hero__glow {
+        animation: none !important;
+    }
+
+
+    .hero__visual,
+    .service-card,
+    .project__image,
+    .magnetic {
+        transform: none !important;
+    }
+
+
+    .custom-cursor {
+        display: none;
+    }
+
+}
+
+
+/* =========================================================
+   NATIVE CURSOR
+   ========================================================= */
+
+@media (pointer: fine) {
+
+    body,
+    a,
+    button {
+        cursor: none;
+    }
+
+}
+
+@media (
+    prefers-reduced-motion: reduce
+) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
+
+        scroll-behavior:
+            auto !important;
+    }
+
+
+    .particle-canvas {
+        opacity: .25;
+    }
+
+}

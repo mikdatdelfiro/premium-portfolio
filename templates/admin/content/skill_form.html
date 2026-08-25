@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+
+{% block title %}
+{{ page_title }}
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/admin.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="admin-editor">
+
+    <header class="admin-editor__header">
+
+        <div>
+
+            <span class="section-label">
+                Content Manager
+            </span>
+
+            <h1>
+                {{ page_title }}
+            </h1>
+
+        </div>
+
+
+        <a
+            href="{{ url_for(
+                'content.index'
+            ) }}"
+            class="button button--small"
+        >
+            ← Content
+        </a>
+
+    </header>
+
+
+    <form
+        method="POST"
+        class="admin-editor__form"
+    >
+
+        {{ form.hidden_tag() }}
+
+
+        <section class="admin-form-section">
+
+            <h2>
+                Skill Information
+            </h2>
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-field">
+
+                    {{ form.name.label }}
+
+                    {{ form.name(
+                        placeholder="Python"
+                    ) }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.category.label }}
+
+                    {{ form.category(
+                        placeholder="Backend"
+                    ) }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.level.label }}
+
+                    {{ form.level(
+                        min="0",
+                        max="100"
+                    ) }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.sort_order.label }}
+
+                    {{ form.sort_order() }}
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-checks">
+
+                <label>
+
+                    {{ form.published() }}
+
+                    Published
+
+                </label>
+
+            </div>
+
+        </section>
+
+
+        <div class="admin-submit">
+
+            {{ form.submit(
+                class="button button--primary"
+            ) }}
+
+        </div>
+
+    </form>
+
+</main>
+
+{% endblock %}

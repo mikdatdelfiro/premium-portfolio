@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+413 — File Too Large
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/error.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="error-page">
+
+    <section class="error-content">
+
+        <span class="error-code">
+            ERROR / 413
+        </span>
+
+
+        <h1>
+
+            Upload exceeds
+            <em>the limit.</em>
+
+        </h1>
+
+
+        <p>
+
+            The submitted request is too large.
+            Please reduce the file size and try again.
+
+        </p>
+
+
+        <a
+            href="{{ url_for(
+                'admin.dashboard'
+            ) }}"
+            class="button button--primary"
+        >
+            Return Dashboard
+        </a>
+
+    </section>
+
+</main>
+
+{% endblock %}

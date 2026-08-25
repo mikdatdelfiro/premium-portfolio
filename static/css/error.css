@@ -1,0 +1,193 @@
+/* =========================================================
+   ERROR PAGES
+   ========================================================= */
+
+.error-page {
+    position: relative;
+
+    z-index: 5;
+
+    min-height: 100svh;
+
+    display: grid;
+
+    place-items: center;
+
+    overflow: hidden;
+
+    padding:
+        100px
+        var(--padding);
+}
+
+
+.error-page::before {
+    content: "";
+
+    position: absolute;
+
+    width: min(
+        800px,
+        80vw
+    );
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(93, 213, 255, .1),
+            transparent 68%
+        );
+
+    filter:
+        blur(40px);
+
+    pointer-events: none;
+}
+
+
+.error-content {
+    position: relative;
+
+    z-index: 4;
+
+    width: min(
+        900px,
+        100%
+    );
+
+    text-align: center;
+}
+
+
+.error-code {
+    color: var(--ice-400);
+
+    font-size: 9px;
+
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    text-transform: uppercase;
+}
+
+
+.error-content h1 {
+    margin-top: 25px;
+
+    color: var(--text);
+
+    font-family:
+        var(--font-display);
+
+    font-size:
+        clamp(
+            58px,
+            9vw,
+            135px
+        );
+
+    font-weight: 300;
+
+    line-height: .92;
+
+    letter-spacing:
+        -.055em;
+}
+
+
+.error-content h1 em {
+    display: block;
+
+    color: var(--ice-300);
+
+    font-style: normal;
+
+    text-shadow:
+        0 0 55px
+        rgba(93, 213, 255, .16);
+}
+
+
+.error-content p {
+    width: min(
+        500px,
+        100%
+    );
+
+    margin:
+        30px auto 0;
+
+    color: var(--text-soft);
+
+    line-height: 1.9;
+}
+
+
+.error-content .button {
+    margin-top: 40px;
+}
+
+
+.error-orb {
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle at 35% 28%,
+            rgba(236, 251, 255, .9),
+            rgba(93, 213, 255, .22) 25%,
+            transparent 70%
+        );
+
+    box-shadow:
+        0 0 120px
+        rgba(93, 213, 255, .17);
+
+    opacity: .25;
+
+    animation:
+        errorOrbFloat
+        8s
+        ease-in-out
+        infinite;
+}
+
+
+@keyframes errorOrbFloat {
+
+    0%,
+    100% {
+
+        transform:
+            translate3d(
+                -250px,
+                100px,
+                0
+            )
+            scale(.9);
+
+    }
+
+    50% {
+
+        transform:
+            translate3d(
+                260px,
+                -90px,
+                0
+            )
+            scale(1.1);
+
+    }
+
+}

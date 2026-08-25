@@ -1,0 +1,231 @@
+{% extends "base.html" %}
+
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+
+{% block title %}
+{{ message.subject }}
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/admin.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="admin-editor">
+
+
+    <header class="admin-editor__header">
+
+        <div>
+
+            <span class="section-label">
+                Message
+            </span>
+
+            <h1>
+                {{ message.subject }}
+            </h1>
+
+        </div>
+
+
+        <a
+            href="{{ url_for(
+                'messages.index'
+            ) }}"
+            class="button button--small"
+        >
+            ← Inbox
+        </a>
+
+    </header>
+
+
+
+    <section class="message-detail">
+
+
+        <div class="message-detail__meta">
+
+            <div>
+
+                <span>
+                    From
+                </span>
+
+                <strong>
+                    {{ message.name }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Email
+                </span>
+
+                <a
+                    href="mailto:{{ message.email }}"
+                >
+                    {{ message.email }}
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Received
+                </span>
+
+                <strong>
+
+                    {{ message.created_at.strftime(
+                        "%d %B %Y · %H:%M"
+                    ) }}
+
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <article class="message-detail__body">
+
+            {{ message.message }}
+
+        </article>
+
+
+
+        <div class="message-detail__actions">
+
+
+            <a
+                href="{{ reply_url }}"
+                class="button button--primary"
+            >
+                Reply via Email
+                <span>↗</span>
+            </a>
+
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'messages.mark_unread',
+                    message_id=message.id
+                ) }}"
+            >
+
+                {{ action_form.hidden_tag() }}
+
+                <button
+                    type="submit"
+                    class="button button--small"
+                >
+                    Mark Unread
+                </button>
+
+            </form>
+
+
+            {% if message.is_archived %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'messages.restore',
+                    message_id=message.id
+                ) }}"
+            >
+
+                {{ action_form.hidden_tag() }}
+
+                <button
+                    type="submit"
+                    class="button button--small"
+                >
+                    Restore
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'messages.archive',
+                    message_id=message.id
+                ) }}"
+            >
+
+                {{ action_form.hidden_tag() }}
+
+                <button
+                    type="submit"
+                    class="button button--small"
+                >
+                    Archive
+                </button>
+
+            </form>
+
+            {% endif %}
+
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'messages.delete',
+                    message_id=message.id
+                ) }}"
+                onsubmit="
+                    return confirm(
+                        'Hapus pesan ini secara permanen?'
+                    );
+                "
+            >
+
+                {{ action_form.hidden_tag() }}
+
+                <button
+                    type="submit"
+                    class="
+                        button
+                        button--small
+                        message-delete-button
+                    "
+                >
+                    Delete
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,1422 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+{{ profile.site_title }}
+{% endblock %}
+
+
+{% block meta_description %}
+{{ profile.meta_description or profile.short_bio }}
+{% endblock %}
+
+
+{% block meta_keywords %}
+{{ profile.meta_keywords or "" }}
+{% endblock %}
+
+
+{% block og_title %}
+{{ profile.site_title }}
+{% endblock %}
+
+
+{% block og_description %}
+{{ profile.meta_description or profile.short_bio }}
+{% endblock %}
+
+
+{% block twitter_title %}
+{{ profile.site_title }}
+{% endblock %}
+
+
+{% block twitter_description %}
+{{ profile.meta_description or profile.short_bio }}
+{% endblock %}
+
+
+{% block og_image %}
+
+    {% if profile.image %}
+
+    <meta
+        property="og:image"
+        content="{{ url_for(
+            'static',
+            filename='uploads/' ~ profile.image,
+            _external=True
+        ) }}"
+    >
+
+    <meta
+        name="twitter:image"
+        content="{{ url_for(
+            'static',
+            filename='uploads/' ~ profile.image,
+            _external=True
+        ) }}"
+    >
+
+    {% endif %}
+
+{% endblock %}
+
+
+{% block structured_data %}
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": {{ profile.name|tojson }},
+    "jobTitle": {{ profile.role|tojson }},
+    "email": {{ profile.email|tojson }},
+    "url": {{ request.url_root|tojson }},
+    "sameAs": [
+        {% set social_links = [
+            profile.socials.instagram,
+            profile.socials.linkedin,
+            profile.socials.github
+        ] %}
+
+        {% for social in social_links if social %}
+        {{ social|tojson }}{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ]
+}
+</script>
+
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/home.css') }}"
+>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/responsive.css') }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+
+<!-- =========================================================
+     LOADER
+========================================================= -->
+
+<div
+    class="loader"
+    id="loader"
+>
+
+    <div class="loader__inner">
+
+        <div class="loader__logo">
+            {{ profile.initial }}
+        </div>
+
+        <div class="loader__line">
+            <span></span>
+        </div>
+
+        <p>
+            INITIALIZING EXPERIENCE
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     PARTICLES
+========================================================= -->
+
+<canvas
+    id="particleCanvas"
+    class="particle-canvas"
+    aria-hidden="true"
+></canvas>
+
+
+<!-- =========================================================
+     ATMOSPHERE
+========================================================= -->
+
+<div
+    class="atmosphere atmosphere--one"
+    aria-hidden="true"
+></div>
+
+<div
+    class="atmosphere atmosphere--two"
+    aria-hidden="true"
+></div>
+
+<div
+    class="atmosphere atmosphere--three"
+    aria-hidden="true"
+></div>
+
+
+<!-- =========================================================
+     CUSTOM CURSOR
+========================================================= -->
+
+<div
+    class="custom-cursor"
+    id="customCursor"
+    aria-hidden="true"
+>
+    <span></span>
+</div>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<header
+    class="navbar"
+    id="navbar"
+>
+
+    <a
+        href="#home"
+        class="brand"
+        aria-label="{{ profile.name }} — Home"
+    >
+
+        <span class="brand__mark">
+            {{ profile.initial }}
+        </span>
+
+        <span class="brand__name">
+            {{ profile.name }}
+        </span>
+
+    </a>
+
+
+    <nav
+        class="navbar__links"
+        aria-label="Primary navigation"
+    >
+
+        <a href="#about">
+            About
+        </a>
+
+        <a href="#services">
+            Expertise
+        </a>
+
+        <a href="#work">
+            Work
+        </a>
+
+        <a href="#contact">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <a
+        href="#contact"
+        class="button button--small magnetic"
+    >
+
+        Start a project
+
+        <span aria-hidden="true">
+            ↗
+        </span>
+
+    </a>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main
+    id="main-content"
+    tabindex="-1"
+>
+
+
+    <!-- =====================================================
+         HERO
+    ====================================================== -->
+
+    <section
+        class="hero"
+        id="home"
+    >
+
+        <div class="hero__content">
+
+            <div class="eyebrow reveal">
+
+                <span aria-hidden="true"></span>
+
+                {{ profile.availability }}
+
+            </div>
+
+
+            <h1 class="hero__title reveal">
+
+                <span>
+                    Digital
+                </span>
+
+                <span class="hero__outline">
+                    experiences
+                </span>
+
+                <span>
+                    with <em>presence.</em>
+                </span>
+
+            </h1>
+
+
+            <p class="hero__description reveal">
+                {{ profile.short_bio }}
+            </p>
+
+
+            <div class="hero__actions reveal">
+
+                <a
+                    href="#work"
+                    class="button button--primary magnetic"
+                    data-magnetic-strength="0.45"
+                >
+
+                    Explore my work
+
+                    <span aria-hidden="true">
+                        ↗
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="#about"
+                    class="text-link"
+                >
+
+                    Discover more
+
+                    <span aria-hidden="true">
+                        ↓
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             HERO VISUAL
+        ================================================== -->
+
+        <div
+            class="hero__visual"
+            aria-hidden="true"
+        >
+
+            <div class="hero__glow"></div>
+
+
+            <div class="crystal-core">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+
+            <span class="holo-label holo-label--one">
+                ICE / SYSTEM
+            </span>
+
+            <span class="holo-label holo-label--two">
+                DIGITAL / 2026
+            </span>
+
+
+            <div class="orbit orbit--one"></div>
+            <div class="orbit orbit--two"></div>
+            <div class="orbit orbit--three"></div>
+
+
+            <div class="ice-crystal">
+
+                <div class="ice-crystal__face front"></div>
+                <div class="ice-crystal__face back"></div>
+                <div class="ice-crystal__face left"></div>
+                <div class="ice-crystal__face right"></div>
+                <div class="ice-crystal__face top"></div>
+                <div class="ice-crystal__face bottom"></div>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero__meta">
+
+            <div>
+
+                <span>
+                    Based in
+                </span>
+
+                <strong>
+                    {{ profile.location }}
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>
+                    Specialization
+                </span>
+
+                <strong>
+                    Digital / Creative
+                </strong>
+
+            </div>
+
+
+            <div class="hero__scroll">
+
+                <span>
+                    Scroll
+                </span>
+
+                <span aria-hidden="true">
+                    ↓
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         ABOUT
+    ====================================================== -->
+
+    <section
+        class="section about"
+        id="about"
+    >
+
+        <div class="section-label">
+            01 / About
+        </div>
+
+
+        <div class="about__grid">
+
+            <h2 class="section-title reveal">
+
+                Creating digital work
+                with <em>character.</em>
+
+            </h2>
+
+
+            <div class="about__text reveal">
+
+                <p>
+                    I create refined digital experiences
+                    for ambitious people, brands and
+                    businesses.
+                </p>
+
+                <p>
+                    My approach combines design,
+                    technology, motion and obsessive
+                    attention to detail.
+                </p>
+
+
+                <a
+                    href="#contact"
+                    class="line-link"
+                >
+
+                    Let's work together
+
+                    <span aria-hidden="true">
+                        ↗
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         PROFILE
+    ====================================================== -->
+
+    <section
+        class="profile-section section"
+        id="profile"
+    >
+
+        <div class="section-label">
+            02 / Profile
+        </div>
+
+
+        <div class="profile-grid">
+
+
+            <!-- =============================================
+                 PROFILE VISUAL
+            ============================================== -->
+
+            <div class="profile-visual reveal">
+
+                <div
+                    class="profile-orbit profile-orbit--one"
+                    aria-hidden="true"
+                ></div>
+
+                <div
+                    class="profile-orbit profile-orbit--two"
+                    aria-hidden="true"
+                ></div>
+
+
+                <div class="profile-frame">
+
+                    <div class="profile-image">
+
+                        {% if profile.image %}
+
+                        <img
+                            src="{{ url_for(
+                                'static',
+                                filename='uploads/' ~ profile.image
+                            ) }}"
+                            alt="{{ profile.name }}"
+                            loading="lazy"
+                            decoding="async"
+                        >
+
+                        {% else %}
+
+                        <span class="profile-initial">
+                            {{ profile.initial }}
+                        </span>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <div
+                        class="profile-frame__corner profile-frame__corner--tl"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="profile-frame__corner profile-frame__corner--tr"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="profile-frame__corner profile-frame__corner--bl"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div
+                        class="profile-frame__corner profile-frame__corner--br"
+                        aria-hidden="true"
+                    ></div>
+
+                </div>
+
+
+                <span class="profile-code profile-code--one">
+                    ID / 001
+                </span>
+
+                <span class="profile-code profile-code--two">
+                    DIGITAL CREATIVE
+                </span>
+
+            </div>
+
+
+            <!-- =============================================
+                 PROFILE CONTENT
+            ============================================== -->
+
+            <div class="profile-content">
+
+                <div class="profile-status reveal">
+
+                    <span aria-hidden="true"></span>
+
+                    {{ profile.location }}
+
+                </div>
+
+
+                <h2 class="profile-name reveal">
+
+                    {{ profile.first_name }}
+
+                    <span>
+                        {{ profile.last_name }}
+                    </span>
+
+                </h2>
+
+
+                <p class="profile-role reveal">
+                    {{ profile.role }}
+                </p>
+
+
+                <p class="profile-bio reveal">
+                    {{ profile.bio }}
+                </p>
+
+
+                <div class="profile-actions reveal">
+
+                    {% if profile.cv_file %}
+
+                    <a
+                        href="{{ url_for(
+                            'static',
+                            filename='uploads/' ~ profile.cv_file
+                        ) }}"
+                        class="button button--primary magnetic"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+
+                        Download CV
+
+                        <span aria-hidden="true">
+                            ↓
+                        </span>
+
+                    </a>
+
+                    {% endif %}
+
+
+                    <a
+                        href="mailto:{{ profile.email }}"
+                        class="line-link"
+                    >
+
+                        Contact me
+
+                        <span aria-hidden="true">
+                            ↗
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SKILLS
+    ====================================================== -->
+
+    <section
+        class="skills section"
+        id="skills"
+    >
+
+        <div class="skills-header">
+
+            <div>
+
+                <div class="section-label">
+                    03 / Capabilities
+                </div>
+
+                <h2 class="section-title reveal">
+
+                    Skills built through
+                    <em>practice.</em>
+
+                </h2>
+
+            </div>
+
+
+            <p class="skills-intro reveal">
+
+                A combination of development,
+                design and creative technology
+                used to turn ideas into polished
+                digital experiences.
+
+            </p>
+
+        </div>
+
+
+        <div class="skills-layout">
+
+
+            <!-- =============================================
+                 SKILL LEVELS
+            ============================================== -->
+
+            <div class="skill-list">
+
+                {% for skill in skills %}
+
+                <article
+                    class="skill-item reveal"
+                    data-skill="{{ skill.level }}"
+                >
+
+                    <div class="skill-item__header">
+
+                        <div>
+
+                            <h3>
+                                {{ skill.name }}
+                            </h3>
+
+                            <span>
+                                {{ skill.category }}
+                            </span>
+
+                        </div>
+
+
+                        <strong>
+                            {{ skill.level }}%
+                        </strong>
+
+                    </div>
+
+
+                    <div class="skill-track">
+
+                        <div
+                            class="skill-progress"
+                            style="--skill-level: {{ skill.level }}%;"
+                        ></div>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+
+            <!-- =============================================
+                 TECHNOLOGY MATRIX
+            ============================================== -->
+
+            <div class="technology-panel glass reveal">
+
+                <span class="technology-panel__label">
+                    TECHNOLOGY MATRIX
+                </span>
+
+
+                <div
+                    class="technology-orb"
+                    aria-hidden="true"
+                >
+
+                    <div class="technology-orb__core">
+                        ✦
+                    </div>
+
+                </div>
+
+
+                <div class="technology-list">
+
+                    {% for technology in technologies %}
+
+                    <span>
+                        {{ technology.name }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         EXPERIENCE
+    ====================================================== -->
+
+    <section
+        class="experience section"
+        id="experience"
+    >
+
+        <div class="section-label">
+            04 / Experience
+        </div>
+
+
+        <div class="experience-heading">
+
+            <h2 class="section-title reveal">
+
+                A journey of
+                <em>continuous evolution.</em>
+
+            </h2>
+
+        </div>
+
+
+        <div class="timeline">
+
+            {% for experience in experiences %}
+
+            <article class="timeline-item reveal">
+
+                <div
+                    class="timeline-marker"
+                    aria-hidden="true"
+                >
+                    <span></span>
+                </div>
+
+
+                <div class="timeline-period">
+                    {{ experience.period }}
+                </div>
+
+
+                <div class="timeline-content">
+
+                    <span class="timeline-company">
+                        {{ experience.company }}
+                    </span>
+
+                    <h3>
+                        {{ experience.role }}
+                    </h3>
+
+                    <p>
+                        {{ experience.description }}
+                    </p>
+
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SERVICES
+    ====================================================== -->
+
+    <section
+        class="section services"
+        id="services"
+    >
+
+        <div class="section-label">
+            05 / Expertise
+        </div>
+
+
+        <h2 class="section-title reveal">
+
+            Built with
+            <em>precision.</em>
+
+        </h2>
+
+
+        <div class="services__grid">
+
+            <article class="service-card glass reveal">
+
+                <span class="service-card__number">
+                    01
+                </span>
+
+                <div
+                    class="service-card__icon"
+                    aria-hidden="true"
+                >
+                    ◇
+                </div>
+
+                <h3>
+                    Digital Direction
+                </h3>
+
+                <p>
+                    Strategy, art direction and visual
+                    systems designed to create a strong
+                    digital identity.
+                </p>
+
+                <span
+                    class="service-card__arrow"
+                    aria-hidden="true"
+                >
+                    ↗
+                </span>
+
+            </article>
+
+
+            <article class="service-card glass reveal">
+
+                <span class="service-card__number">
+                    02
+                </span>
+
+                <div
+                    class="service-card__icon"
+                    aria-hidden="true"
+                >
+                    ✦
+                </div>
+
+                <h3>
+                    Web Development
+                </h3>
+
+                <p>
+                    High-end responsive websites built
+                    with modern frontend technologies
+                    and thoughtful interaction.
+                </p>
+
+                <span
+                    class="service-card__arrow"
+                    aria-hidden="true"
+                >
+                    ↗
+                </span>
+
+            </article>
+
+
+            <article class="service-card glass reveal">
+
+                <span class="service-card__number">
+                    03
+                </span>
+
+                <div
+                    class="service-card__icon"
+                    aria-hidden="true"
+                >
+                    ◎
+                </div>
+
+                <h3>
+                    Creative Technology
+                </h3>
+
+                <p>
+                    Interactive experiences using
+                    animation, particles and modern
+                    creative coding.
+                </p>
+
+                <span
+                    class="service-card__arrow"
+                    aria-hidden="true"
+                >
+                    ↗
+                </span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         SELECTED WORK
+    ====================================================== -->
+
+    <section
+        class="section work"
+        id="work"
+    >
+
+        <div class="section-label">
+            06 / Selected Work
+        </div>
+
+
+        <h2 class="section-title reveal">
+
+            Selected
+            <em>work.</em>
+
+        </h2>
+
+
+        <div class="projects">
+
+            {% for project in projects %}
+
+            <article
+                class="
+                    project
+                    {% if loop.first %}
+                    project--large
+                    {% endif %}
+                    reveal
+                "
+            >
+
+                <a
+                    href="{{ url_for(
+                        'projects.detail',
+                        slug=project.slug
+                    ) }}"
+                    aria-label="View {{ project.title }} project"
+                >
+
+                    <div
+                        class="
+                            project__image
+                            project__image--{{ project.theme }}
+                        "
+                    >
+
+                        {% if project.cover_image %}
+
+                        <img
+                            class="project__cover"
+                            src="{{ url_for(
+                                'static',
+                                filename='uploads/' ~ project.cover_image
+                            ) }}"
+                            alt="{{ project.cover_alt or project.title }}"
+                            loading="lazy"
+                            decoding="async"
+                        >
+
+                        {% endif %}
+
+
+                        <div
+                            class="project__light"
+                            aria-hidden="true"
+                        ></div>
+
+
+                        <span>
+
+                            PROJECT /
+                            {{ "%02d"|format(loop.index) }}
+
+                        </span>
+
+
+                        <strong>
+                            {{ project.display_title }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="project__info">
+
+                        <div>
+
+                            <h3>
+                                {{ project.title }}
+                            </h3>
+
+                            <p>
+                                {{ project.category }}
+                            </p>
+
+                        </div>
+
+
+                        <span aria-hidden="true">
+
+                            {{ "%02d"|format(loop.index) }}
+                            ↗
+
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </article>
+
+            {% else %}
+
+            <div class="admin-empty">
+
+                <p>
+                    No published projects yet.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         STATS
+    ====================================================== -->
+
+    <section
+        class="stats section"
+        aria-label="Portfolio statistics"
+    >
+
+        <div class="stat reveal">
+
+            <strong>
+                05<span>+</span>
+            </strong>
+
+            <span>
+                Years experience
+            </span>
+
+        </div>
+
+
+        <div class="stat reveal">
+
+            <strong>
+                40<span>+</span>
+            </strong>
+
+            <span>
+                Projects
+            </span>
+
+        </div>
+
+
+        <div class="stat reveal">
+
+            <strong>
+                15<span>+</span>
+            </strong>
+
+            <span>
+                Clients
+            </span>
+
+        </div>
+
+
+        <div class="stat reveal">
+
+            <strong>
+                ∞
+            </strong>
+
+            <span>
+                Possibilities
+            </span>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         CONTACT
+    ====================================================== -->
+
+    <section
+        class="section contact"
+        id="contact"
+    >
+
+        <div class="section-label">
+            07 / Contact
+        </div>
+
+
+        <div class="contact-grid">
+
+
+            <!-- =============================================
+                 CONTACT INTRO
+            ============================================== -->
+
+            <div class="contact__content">
+
+                <span class="contact__eyebrow reveal">
+                    Have a project in mind?
+                </span>
+
+
+                <h2 class="contact__title reveal">
+
+                    Let's create
+
+                    <em>
+                        something
+                    </em>
+
+                    remarkable.
+
+                </h2>
+
+
+                <p class="contact-intro reveal">
+
+                    Tell me about your project,
+                    collaboration or idea.
+                    I will get back to you as soon
+                    as possible.
+
+                </p>
+
+
+                <a
+                    href="mailto:{{ profile.email }}"
+                    class="contact-direct reveal"
+                >
+
+                    {{ profile.email }}
+
+                    <span aria-hidden="true">
+                        ↗
+                    </span>
+
+                </a>
+
+            </div>
+
+
+            <!-- =============================================
+                 CONTACT FORM
+            ============================================== -->
+
+            <form
+                method="POST"
+                action="{{ url_for('contact.submit') }}"
+                class="contact-form glass reveal"
+            >
+
+                {{ contact_form.hidden_tag() }}
+
+
+                <!-- Honeypot -->
+
+                <div
+                    class="contact-honeypot"
+                    aria-hidden="true"
+                >
+
+                    {{ contact_form.website.label }}
+
+                    {{ contact_form.website(
+                        tabindex="-1",
+                        autocomplete="off"
+                    ) }}
+
+                </div>
+
+
+                <div class="contact-field">
+
+                    {{ contact_form.name.label }}
+
+                    {{ contact_form.name(
+                        placeholder="Your name",
+                        autocomplete="name"
+                    ) }}
+
+                </div>
+
+
+                <div class="contact-field">
+
+                    {{ contact_form.email.label }}
+
+                    {{ contact_form.email(
+                        placeholder="you@example.com",
+                        autocomplete="email"
+                    ) }}
+
+                </div>
+
+
+                <div class="contact-field">
+
+                    {{ contact_form.subject.label }}
+
+                    {{ contact_form.subject(
+                        placeholder="Project inquiry"
+                    ) }}
+
+                </div>
+
+
+                <div class="contact-field">
+
+                    {{ contact_form.message.label }}
+
+                    {{ contact_form.message(
+                        rows="6",
+                        placeholder="Tell me about your project..."
+                    ) }}
+
+                </div>
+
+
+                <div class="contact-form__footer">
+
+                    <span>
+                        Your message will be sent securely.
+                    </span>
+
+
+                    {{ contact_form.submit(
+                        class="button button--primary magnetic"
+                    ) }}
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- =================================================
+             FOOTER
+        ================================================== -->
+
+        <footer class="footer">
+
+            <span>
+                © 2026 {{ profile.name }}
+            </span>
+
+            <span>
+                {{ profile.location }}
+            </span>
+
+
+            <div>
+
+                {% if profile.socials.instagram %}
+
+                <a
+                    href="{{ profile.socials.instagram }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Instagram profile, opens in a new tab"
+                >
+                    Instagram
+                </a>
+
+                {% endif %}
+
+
+                {% if profile.socials.linkedin %}
+
+                <a
+                    href="{{ profile.socials.linkedin }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="LinkedIn profile, opens in a new tab"
+                >
+                    LinkedIn
+                </a>
+
+                {% endif %}
+
+
+                {% if profile.socials.github %}
+
+                <a
+                    href="{{ profile.socials.github }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="GitHub profile, opens in a new tab"
+                >
+                    GitHub
+                </a>
+
+                {% endif %}
+
+            </div>
+
+        </footer>
+
+    </section>
+
+
+</main>
+
+{% endblock %}

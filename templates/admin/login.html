@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+{% block title %}
+Admin Login
+{% endblock %}
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin.css') }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="admin-login-page">
+
+    <section class="admin-login">
+
+        <div class="admin-login__header">
+
+            <span>
+                PRIVATE ACCESS
+            </span>
+
+            <h1>
+                Admin
+                <em>Portal.</em>
+            </h1>
+
+        </div>
+
+
+        <form
+            method="POST"
+            class="admin-form"
+        >
+
+            {{ form.hidden_tag() }}
+
+
+            <div class="admin-field">
+
+                {{ form.username.label }}
+
+                {{ form.username(
+                    placeholder="Username"
+                ) }}
+
+            </div>
+
+
+            <div class="admin-field">
+
+                {{ form.password.label }}
+
+                {{ form.password(
+                    placeholder="Password"
+                ) }}
+
+            </div>
+
+
+            {{ form.submit(
+                class="button button--primary"
+            ) }}
+
+        </form>
+
+    </section>
+
+</main>
+
+{% endblock %}

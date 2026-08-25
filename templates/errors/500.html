@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+500 — Internal Error
+{% endblock %}
+
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for(
+        'static',
+        filename='css/error.css'
+    ) }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<main class="error-page">
+
+    <section class="error-content">
+
+        <span class="error-code">
+            ERROR / 500
+        </span>
+
+
+        <h1>
+
+            Something went
+            <em>off-grid.</em>
+
+        </h1>
+
+
+        <p>
+
+            An unexpected error occurred.
+            Please try again shortly.
+
+        </p>
+
+
+        <a
+            href="{{ url_for(
+                'main.home'
+            ) }}"
+            class="button button--primary"
+        >
+            Return Home
+        </a>
+
+    </section>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,493 @@
+{% extends "base.html" %}
+
+{% block body_class %}
+admin-body
+{% endblock %}
+
+{% block title %}
+{{ page_title }}
+{% endblock %}
+
+{% block page_css %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/admin.css') }}"
+>
+
+{% endblock %}
+
+{% block content %}
+
+<main class="admin-editor">
+
+    <header class="admin-editor__header">
+
+        <div>
+
+            <span class="section-label">
+                Portfolio CMS
+            </span>
+
+            <h1>
+                {{ page_title }}
+            </h1>
+
+        </div>
+
+
+        <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="button button--small"
+        >
+            ← Dashboard
+        </a>
+
+    </header>
+
+
+        <form
+            method="POST"
+            enctype="multipart/form-data"
+            class="admin-editor__form"
+        >
+
+        {{ form.hidden_tag() }}
+
+
+        <section class="admin-form-section">
+
+            <h2>
+                Basic Information
+            </h2>
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-field">
+
+                    {{ form.title.label }}
+
+                    {{ form.title() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.slug.label }}
+
+                    {{ form.slug() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.display_title.label }}
+
+                    {{ form.display_title() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.category.label }}
+
+                    {{ form.category() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.year.label }}
+
+                    {{ form.year() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.client.label }}
+
+                    {{ form.client() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.role.label }}
+
+                    {{ form.role() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.duration.label }}
+
+                    {{ form.duration() }}
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="admin-form-section">
+
+            <h2>
+                Case Study
+            </h2>
+
+
+            <div class="admin-field">
+
+                {{ form.description.label }}
+
+                {{ form.description(rows=4) }}
+
+            </div>
+
+
+            <div class="admin-field">
+
+                {{ form.overview.label }}
+
+                {{ form.overview(rows=6) }}
+
+            </div>
+
+
+            <div class="admin-field">
+
+                {{ form.challenge.label }}
+
+                {{ form.challenge(rows=6) }}
+
+            </div>
+
+
+            <div class="admin-field">
+
+                {{ form.solution.label }}
+
+                {{ form.solution(rows=6) }}
+
+            </div>
+
+        </section>
+
+
+        <section class="admin-form-section">
+
+            <h2>
+                Presentation
+            </h2>
+
+
+            <div class="admin-form-grid">
+
+                <div class="admin-field">
+
+                    {{ form.technologies.label }}
+
+                    {{ form.technologies(
+                        placeholder=
+                        "Python, Flask, JavaScript"
+                    ) }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.theme.label }}
+
+                    {{ form.theme() }}
+
+                </div>
+
+
+                <div class="admin-field">
+
+                    {{ form.sort_order.label }}
+
+                    {{ form.sort_order() }}
+
+                </div>
+
+            </div>
+
+
+            <div class="admin-checks">
+
+                <label>
+
+                    {{ form.featured() }}
+
+                    Featured Project
+
+                </label>
+
+
+                <label>
+
+                    {{ form.published() }}
+
+                    Published
+
+                </label>
+
+            </div>
+
+        </section>
+
+<!-- =========================================
+     PHASE 9U - MEDIA
+========================================== -->
+
+<section class="admin-form-section">
+
+    <h2>
+        Media
+    </h2>
+
+
+    <div class="admin-media-grid">
+
+        <div class="admin-field">
+
+            {{ form.cover_image.label }}
+
+            {{ form.cover_image(
+                accept=".jpg,.jpeg,.png,.webp",
+                id="coverImageInput"
+            ) }}
+
+        </div>
+
+
+        <div class="admin-field">
+
+            {{ form.cover_alt.label }}
+
+            {{ form.cover_alt(
+                placeholder="Describe the project cover"
+            ) }}
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="media-preview"
+        id="coverPreview"
+    >
+
+        {% if project is defined and project and project.cover_image %}
+
+        <img
+            src="{{ url_for(
+                'static',
+                filename='uploads/' ~ project.cover_image
+            ) }}"
+            alt="{{ project.cover_alt or project.title }}"
+        >
+
+        {% else %}
+
+        <span>
+            COVER PREVIEW
+        </span>
+
+        {% endif %}
+
+    </div>
+
+
+    {% if project is defined and project and project.cover_image %}
+
+    <label class="admin-remove-media">
+
+        {{ form.remove_cover() }}
+
+        Remove current cover image
+
+    </label>
+
+    {% endif %}
+
+
+    <div class="admin-field gallery-upload">
+
+        {{ form.gallery_images.label }}
+
+        {{ form.gallery_images(
+            accept=".jpg,.jpeg,.png,.webp",
+            id="galleryImagesInput"
+        ) }}
+
+        <small>
+            Maximum 12 images.
+        </small>
+
+    </div>
+
+
+    <div
+        class="gallery-preview"
+        id="galleryPreview"
+    ></div>
+
+
+    {% if project is defined and project and project.gallery %}
+
+    <div class="existing-gallery">
+
+        {% for image in project.gallery %}
+
+        <article class="existing-gallery__item">
+
+            <div class="gallery-order-actions">
+
+    {% if not loop.first %}
+
+    <button
+        type="submit"
+        formaction="{{ url_for(
+            'admin.move_gallery_image',
+            project_id=project.id,
+            image_id=image.id,
+            direction='up'
+        ) }}"
+        formmethod="POST"
+    >
+        ↑
+    </button>
+
+    {% endif %}
+
+
+    {% if not loop.last %}
+
+    <button
+        type="submit"
+        formaction="{{ url_for(
+            'admin.move_gallery_image',
+            project_id=project.id,
+            image_id=image.id,
+            direction='down'
+        ) }}"
+        formmethod="POST"
+    >
+        ↓
+    </button>
+
+    {% endif %}
+
+</div>
+
+            <img
+                src="{{ url_for(
+                    'static',
+                    filename='uploads/' ~ image.filename
+                ) }}"
+                alt="{{ image.alt_text or project.title }}"
+            >
+
+            <button
+                type="submit"
+                formaction="{{ url_for(
+                    'admin.delete_project_image',
+                    image_id=image.id
+                ) }}"
+                formmethod="POST"
+                class="existing-gallery__remove"
+            >
+                Remove
+            </button>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+<section class="admin-form-section">
+
+    <h2>
+        Project SEO
+    </h2>
+
+    <div class="admin-field">
+
+        {{ form.seo_title.label }}
+
+        {{ form.seo_title(
+            placeholder="Aether — Digital Experience"
+        ) }}
+
+    </div>
+
+    <div class="admin-field">
+
+        {{ form.seo_description.label }}
+
+        {{ form.seo_description(
+            rows=4
+        ) }}
+
+    </div>
+
+    <div class="admin-field">
+
+        {{ form.seo_keywords.label }}
+
+        {{ form.seo_keywords(
+            placeholder=
+            "aether, web design, flask"
+        ) }}
+
+    </div>
+
+</section>
+<!-- =========================================
+     SAVE PROJECT
+========================================== -->
+
+<div class="admin-submit">
+
+    {{ form.submit(
+        class="button button--primary"
+    ) }}
+
+</div>
+
+    </form>
+
+</main>
+
+{% endblock %}
+
+{% block page_js %}
+
+<script
+    src="{{ url_for(
+        'static',
+        filename='js/admin_media.js'
+    ) }}"
+></script>
+
+{% endblock %}

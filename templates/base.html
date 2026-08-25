@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- =====================================================
+         BASIC META
+    ====================================================== -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {% block title %}
+        Premium Creative Portfolio
+        {% endblock %}
+    </title>
+
+
+    <!-- =====================================================
+         SEO
+    ====================================================== -->
+
+    <meta
+        name="description"
+        content="{% block meta_description %}Premium professional creative portfolio.{% endblock %}"
+    >
+
+    <meta
+        name="keywords"
+        content="{% block meta_keywords %}{% endblock %}"
+    >
+
+    <meta
+        name="robots"
+        content="{% block robots %}index, follow{% endblock %}"
+    >
+
+    <link
+        rel="canonical"
+        href="{% block canonical_url %}{{ request.base_url }}{% endblock %}"
+    >
+
+
+    <!-- =====================================================
+         OPEN GRAPH
+    ====================================================== -->
+
+    <meta
+        property="og:type"
+        content="{% block og_type %}website{% endblock %}"
+    >
+
+    <meta
+        property="og:title"
+        content="{% block og_title %}Premium Creative Portfolio{% endblock %}"
+    >
+
+    <meta
+        property="og:description"
+        content="{% block og_description %}Premium professional creative portfolio.{% endblock %}"
+    >
+
+    <meta
+        property="og:url"
+        content="{% block og_url %}{{ request.base_url }}{% endblock %}"
+    >
+
+    {% block og_image %}
+    {% endblock %}
+
+
+    <!-- =====================================================
+         TWITTER / SOCIAL CARD
+    ====================================================== -->
+
+    <meta
+        name="twitter:card"
+        content="summary_large_image"
+    >
+
+    <meta
+        name="twitter:title"
+        content="{% block twitter_title %}Premium Creative Portfolio{% endblock %}"
+    >
+
+    <meta
+        name="twitter:description"
+        content="{% block twitter_description %}Premium professional creative portfolio.{% endblock %}"
+    >
+
+
+    <!-- =====================================================
+         BROWSER UI
+    ====================================================== -->
+
+    <meta
+        name="theme-color"
+        content="#020609"
+    >
+
+
+    <!-- =====================================================
+         STRUCTURED DATA
+    ====================================================== -->
+
+    {% block structured_data %}
+    {% endblock %}
+
+
+    <!-- =====================================================
+         GLOBAL CSS
+    ====================================================== -->
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/reset.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/variables.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/base.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/components.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/animations.css') }}"
+    >
+
+
+    <!-- =====================================================
+         PAGE-SPECIFIC CSS
+    ====================================================== -->
+
+    {% block page_css %}
+    {% endblock %}
+
+</head>
+
+
+<body class="{% block body_class %}{% endblock %}">
+
+
+    <!-- =====================================================
+         ACCESSIBILITY
+    ====================================================== -->
+
+    <a
+        href="#main-content"
+        class="skip-link"
+    >
+        Skip to main content
+    </a>
+
+
+    <!-- =====================================================
+         FLASH NOTIFICATIONS
+    ====================================================== -->
+
+    {% with flashed_messages = get_flashed_messages(with_categories=true) %}
+
+        {% if flashed_messages %}
+
+        <div
+            class="flash-container"
+            id="flashContainer"
+        >
+
+            {% for category, message in flashed_messages %}
+
+            <div
+                class="
+                    flash-message
+                    flash-message--{{ category }}
+                "
+                data-flash
+                data-category="{{ category }}"
+            >
+
+                <div class="flash-message__content">
+
+                    <span
+                        class="flash-message__indicator"
+                        aria-hidden="true"
+                    ></span>
+
+                    <span class="flash-message__text">
+                        {{ message }}
+                    </span>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="flash-message__close"
+                    data-flash-close
+                    aria-label="Close notification"
+                >
+                    ×
+                </button>
+
+
+                <span
+                    class="flash-message__progress"
+                    aria-hidden="true"
+                ></span>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- =====================================================
+         PAGE CONTENT
+    ====================================================== -->
+
+    {% block content %}
+    {% endblock %}
+
+
+    <!-- =====================================================
+         GLOBAL JAVASCRIPT
+    ====================================================== -->
+
+    <script
+        src="{{ url_for('static', filename='js/particles.js') }}"
+    ></script>
+
+    <script
+        src="{{ url_for('static', filename='js/cursor.js') }}"
+    ></script>
+
+    <script
+        src="{{ url_for('static', filename='js/reveal.js') }}"
+    ></script>
+
+    <script
+        src="{{ url_for('static', filename='js/magnetic.js') }}"
+    ></script>
+
+    <script
+        src="{{ url_for('static', filename='js/main.js') }}"
+    ></script>
+
+    <script
+        src="{{ url_for('static', filename='js/flash.js') }}"
+    ></script>
+
+
+    <!-- =====================================================
+         PAGE-SPECIFIC JAVASCRIPT
+    ====================================================== -->
+
+    {% block page_js %}
+    {% endblock %}
+
+</body>
+
+</html>
