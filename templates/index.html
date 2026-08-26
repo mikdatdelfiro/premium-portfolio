@@ -42,20 +42,12 @@
 
     <meta
         property="og:image"
-        content="{{ url_for(
-            'static',
-            filename='uploads/' ~ profile.image,
-            _external=True
-        ) }}"
+        content="{{ media_url(profile.image) }}"
     >
 
     <meta
         name="twitter:image"
-        content="{{ url_for(
-            'static',
-            filename='uploads/' ~ profile.image,
-            _external=True
-        ) }}"
+        content="{{ media_url(profile.image) }}"
     >
 
     {% endif %}
@@ -525,10 +517,7 @@
                         {% if profile.image %}
 
                         <img
-                            src="{{ url_for(
-                                'static',
-                                filename='uploads/' ~ profile.image
-                            ) }}"
+                            src="{{ media_url(profile.image) }}"
                             alt="{{ profile.name }}"
                             loading="lazy"
                             decoding="async"
@@ -620,10 +609,7 @@
                     {% if profile.cv_file %}
 
                     <a
-                        href="{{ url_for(
-                            'static',
-                            filename='uploads/' ~ profile.cv_file
-                        ) }}"
+                        href="{{ media_url(profile.cv_file) }}"
                         class="button button--primary magnetic"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -1049,10 +1035,7 @@
 
                         <img
                             class="project__cover"
-                            src="{{ url_for(
-                                'static',
-                                filename='uploads/' ~ project.cover_image
-                            ) }}"
+                            src="{{ media_url(project.cover_image) }}"
                             alt="{{ project.cover_alt or project.title }}"
                             loading="lazy"
                             decoding="async"

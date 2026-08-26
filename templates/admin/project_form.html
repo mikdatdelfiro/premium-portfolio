@@ -295,10 +295,7 @@ admin-body
         {% if project is defined and project and project.cover_image %}
 
         <img
-            src="{{ url_for(
-                'static',
-                filename='uploads/' ~ project.cover_image
-            ) }}"
+            src="{{ media_url(project.cover_image) }}"
             alt="{{ project.cover_alt or project.title }}"
         >
 
@@ -396,10 +393,7 @@ admin-body
 </div>
 
             <img
-                src="{{ url_for(
-                    'static',
-                    filename='uploads/' ~ image.filename
-                ) }}"
+                src="{{ media_url(image.filename) }}"
                 alt="{{ image.alt_text or project.title }}"
             >
 

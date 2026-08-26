@@ -47,21 +47,11 @@ article
 
     <meta
         property="og:image"
-        content="{{ url_for(
-            'static',
-            filename='uploads/' ~ project.cover_image,
-            _external=True
-        ) }}"
-    >
+        content="{{ media_url(project.cover_image) }}">
 
     <meta
         name="twitter:image"
-        content="{{ url_for(
-            'static',
-            filename='uploads/' ~ project.cover_image,
-            _external=True
-        ) }}"
-    >
+        content="{{ media_url(project.cover_image) }}">
 
     {% endif %}
 
@@ -287,10 +277,7 @@ article
 
             <img
                 class="project-hero__cover"
-                src="{{ url_for(
-                    'static',
-                    filename='uploads/' ~ project.cover_image
-                ) }}"
+                src="{{ media_url(project.cover_image) }}"
                 alt="{{ project.cover_alt or project.title }}"
                 decoding="async"
                 fetchpriority="high"
@@ -455,10 +442,7 @@ article
             <figure class="project-gallery__item reveal">
 
                 <img
-                    src="{{ url_for(
-                        'static',
-                        filename='uploads/' ~ image.filename
-                    ) }}"
+                    src="{{ media_url(image.filename) }}"
                     alt="{{ image.alt_text or project.title }}"
                     loading="lazy"
                     decoding="async"

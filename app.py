@@ -18,8 +18,9 @@ from dotenv import load_dotenv
 # sudah tersedia saat konfigurasi dibuat.
 # ==========================================================
 
-load_dotenv()
-
+load_dotenv(
+    override=True
+)
 
 # ==========================================================
 # APPLICATION IMPORTS
@@ -84,6 +85,10 @@ from routes.errors import register_error_handlers
 from utils.logging_config import configure_logging
 from utils.performance import register_performance_headers
 from utils.security import register_security_headers
+from utils.uploads import (
+    configure_media,
+    media_url,
+)
 
 
 # ==========================================================
@@ -107,6 +112,10 @@ def create_app():
         config_class
     )
 
+    app.config.from_object(
+    config_class
+    )
+
     environment = (
         os.environ.get(
             "FLASK_ENV",
@@ -120,6 +129,18 @@ def create_app():
         environment == "production"
     )
 
+    # ======================================================
+    # MEDIA STORAGE
+    # ======================================================
+
+    configure_media(
+        app
+    )
+
+    app.add_template_global(
+        media_url,
+        name="media_url",
+    )
 
     # ======================================================
     # PRODUCTION PROXY

@@ -1,20 +1,82 @@
 from flask import (
-    Blueprint,
+    flash,
+    redirect,
     render_template,
+    request,
+    url_for,
+)
+
+from flask_login import (
+    current_user,
+)
+
+from flask_wtf.csrf import (
+    CSRFError,
 )
 
 from extensions import db
 
 
-errors_bp = Blueprint(
-    "errors",
-    __name__,
-)
-
-
 def register_error_handlers(
     app,
 ):
+
+    # ======================================================
+    # CSRF ERROR
+    # ======================================================
+
+    @app.errorhandler(
+        CSRFError
+    )
+    def csrf_error(
+        error,
+    ):
+
+        flash(
+            (
+                "Sesi formulir telah kedaluwarsa. "
+                "Silakan coba kembali."
+            ),
+            "error",
+        )
+
+        # Contact form
+        if request.path.startswith(
+            "/contact"
+        ):
+
+            return redirect(
+                url_for(
+                    "main.home",
+                    _anchor="contact",
+                )
+            )
+
+        # Admin
+        if request.path.startswith(
+            "/admin"
+        ):
+
+            if current_user.is_authenticated:
+
+                return redirect(
+                    url_for(
+                        "admin.dashboard"
+                    )
+                )
+
+            return redirect(
+                url_for(
+                    "admin.login"
+                )
+            )
+
+        return redirect(
+            url_for(
+                "main.home"
+            )
+        )
+
 
     # ======================================================
     # 404
@@ -32,6 +94,7 @@ def register_error_handlers(
             404,
         )
 
+
     # ======================================================
     # 413
     # ======================================================
@@ -48,6 +111,7 @@ def register_error_handlers(
             413,
         )
 
+
     # ======================================================
     # 429
     # ======================================================
@@ -63,6 +127,7 @@ def register_error_handlers(
             ),
             429,
         )
+
 
     # ======================================================
     # 500

@@ -166,11 +166,10 @@ Site Settings
             <div class="settings-profile-preview">
 
                 <img
-                    src="{{ url_for(
-                        'static',
-                        filename='uploads/' ~ settings.profile_image
-                    ) }}"
+                    src="{{ media_url(settings.profile_image) }}"
                     alt="Current profile image"
+                    loading="lazy"
+                    decoding="async"
                 >
 
             </div>
@@ -221,11 +220,9 @@ Site Settings
                 </span>
 
                 <a
-                    href="{{ url_for(
-                        'static',
-                        filename='uploads/' ~ settings.cv_file
-                    ) }}"
+                    href="{{ media_url(settings.cv_file) }}"
                     target="_blank"
+                    rel="noopener noreferrer"
                 >
                     View PDF ↗
                 </a>

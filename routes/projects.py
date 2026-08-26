@@ -56,8 +56,8 @@ def detail(slug):
     profile = get_profile()
 
     return render_template(
-        "projects_detail.html",
-        profile=profile,
+        "project_detail.html",
         project=project,
         next_project=next_project,
+        profile=profile,
     )

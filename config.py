@@ -81,6 +81,51 @@ def get_database_uri():
 # ==========================================================
 
 class BaseConfig:
+    
+    # ======================================================
+    # CSRF
+    # ======================================================
+
+    WTF_CSRF_TIME_LIMIT = (
+        4 * 60 * 60
+    )
+
+# ======================================================
+# MEDIA STORAGE
+# ======================================================
+
+    MEDIA_BACKEND = (
+        os.environ.get(
+            "MEDIA_BACKEND",
+            "local",
+        )
+        .strip()
+        .lower()
+    )
+
+    CLOUDINARY_CLOUD_NAME = (
+        os.environ.get(
+            "CLOUDINARY_CLOUD_NAME",
+            "",
+        )
+        .strip()
+    )
+
+    CLOUDINARY_API_KEY = (
+        os.environ.get(
+            "CLOUDINARY_API_KEY",
+            "",
+        )
+        .strip()
+    )
+
+    CLOUDINARY_API_SECRET = (
+        os.environ.get(
+            "CLOUDINARY_API_SECRET",
+            "",
+        )
+        .strip()
+    )
 
     # ======================================================
     # CORE
